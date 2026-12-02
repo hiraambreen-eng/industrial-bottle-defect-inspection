@@ -16,3 +16,4 @@ __pycache__/
 *.tar.*
 *.7z
 *.npz
+/bottle/

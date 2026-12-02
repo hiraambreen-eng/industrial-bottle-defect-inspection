@@ -60,7 +60,7 @@ Verified run mein 12/12 images align hui aur 12/12 predictions filename labels s
 
 ## Full evaluation, dashboard aur testing
 
-`evaluate_full_dataset.py` official train/test layout, 900 × 900 dimensions aur category plus filename se mask pairing verify karta hai. Decoded pixels ka hash exact duplicates pakarta hai. Near-duplicates ke liye visual review chahiye. Ground truth ko isi ECC matrix se nearest-neighbor warp karte hain taake mask binary rahe aur aligned prediction ke saath same grid par ho. Pixel counts valid region ke andar nikaltay hain. IoU = TP / (TP + FP + FN). Precision = TP / (TP + FP) aur recall = TP / (TP + FN). Zero denominator par JSON mein null aata hai. Alignment fail ho to unclassified row alag count hoti hai. Official dataset abhi missing hai aur real full-set numbers pending hain.
+`evaluate_full_dataset.py` official train/test layout, 900 × 900 dimensions aur category plus filename se mask pairing verify karta hai. Decoded pixels ka hash exact duplicates pakarta hai. Near-duplicates ke liye visual review chahiye. Ground truth ko isi ECC matrix se nearest-neighbor warp karte hain taake mask binary rahe aur aligned prediction ke saath same grid par ho. Pixel counts valid region ke andar nikaltay hain. IoU = TP / (TP + FP + FN). Precision = TP / (TP + FP) aur recall = TP / (TP + FN). Zero denominator par JSON mein null aata hai. Alignment fail ho to unclassified row alag count hoti hai. Official split par run complete hua. Neeche results diye gaye hain.
 
 `streamlit_app.py` upload bytes ko OpenCV se decode karta hai aur `inspect_defects.inspect_image` call karta hai. `load_model` saved base, mean aur tolerance read karta hai. Dashboard locally images aur verdict dikhata hai aur report CSV deta hai. Galat dimensions, corrupt file ya ECC failure aaye to doosri images phir bhi process hoti hain.
 
@@ -74,4 +74,18 @@ Debugging ke liye pehle dekhein ke `normal_model.npz` generate hui hai, phir ima
 - **Pixel aur bottle thresholds mein kya farq hai?** z > 6 candidate pixels select karta hai. Opening ke baad P > 500 poori bottle reject karta hai.
 - **12/12 se industrial accuracy claim kyun nahi?** Chhota curated subset camera, lighting aur production variation ko cover nahi karta. Full official evaluation aur independent deployment validation alag checks hain.
 
-Fresh environment mein bundled CSV ka SHA-256 purane run se match hua. Streamlit AppTest ne aik good image, aik broken image aur aik corrupt upload se dashboard check kiya. Dono valid images ke verdicts, 8 image panels, corrupt input ka error aur CSV control verify hue. HTTP health check 200 tha. Browser mein manual interaction test abhi nahi hua.
+Fresh environment mein bundled CSV ka SHA-256 purane run se match hua. Streamlit AppTest ne aik good image, aik broken image aur aik corrupt upload se dashboard check kiya. Dono valid images ke verdicts, 8 image panels, corrupt input ka error aur CSV control verify hue. HTTP health check 200 tha. Yeh pehla automated dashboard check tha.
+
+### Official MVTec Bottle run
+
+Archive se 209 train images, 83 test images aur 63 binary defect masks validate huay. Mask filename aur category se match hua aur sab 900 × 900 thay. Hash check mein official test images ka model-building set ya official train set se exact grayscale overlap nahi mila. Hash se edited ya nearly identical images verify nahi hotin.
+
+83 ECC alignments pass huin. 75 verdicts sahi thay. 20 good bottles mein 2 reject huin. 22 small breaks mein 3 miss hue, 20 large breaks mein sab catch hue, aur 21 contamination cases mein 3 miss hue. Image precision 96.61%, recall 90.48%, specificity 90.00%, F1 93.44% aur false-alarm rate 10.00% tha. Thresholds z > 6, opening 7 × 7 aur P > 500 same rahe.
+
+Localization ke liye 63 defective images ke valid pixels pool kiye. Pixel precision 96.48%, recall 26.68% aur IoU 26.43% thi. Yani jo pixels detector ne flag kiye un mein aksar actual defect tha, magar annotation ka bara hissa miss hua. Large breaks ki image-level recall 100% thi, jabke pixel recall sirf 5.17% thi. Aik defect ka chhota sa hissa bhi image reject karne ke liye kaafi ho sakta hai. Validity mask ne aligned ground truth ke 853 defect pixels exclude kiye. Kisi bhi false-negative image mein mapped annotation validity mask se exclude nahi hui.
+
+Good/019 ka overlay rim par flagged arcs dikhata hai. Reflection ya alignment ka halka residual mumkin hai. Contamination/019 mein ground truth nazar aati hai aur final mask mein zero flagged pixels hain. Overlay ki bunyaad par exact cause confirm nahi hua. Raw lighting ya positioning ke controlled tests is run ka hissa nahi thay.
+
+### Browser verification
+
+Existing virtual environment mein Streamlit dashboard khola aur official categories ki chaar files aik batch mein upload ki. Good/010 par NOK aur 1,697 pixels, broken_small/005 par OK aur 278, broken_large/000 par NOK aur 5,380, aur contamination/019 par OK aur zero pixels aaye. Sab verdicts aur counts official CSV se match hue. Har file ke chaar image panels load hue. Corrupt PNG par Unclassified ka decode error dikha. Automated test ne report ke paanch CSV rows verify kiye. Browser download completion verify nahi hui.

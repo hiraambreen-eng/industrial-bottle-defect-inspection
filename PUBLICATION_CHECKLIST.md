@@ -17,7 +17,7 @@
 - [x] Add the MIT code license for Hira Ambreen (2026) and preserve the upstream notice.
 - [x] Review and commit the current documentation locally. The browser download check is tracked separately.
 - [x] Check the approved target with authenticated GitHub CLI. GitHub could not resolve a repository at the requested name.
-- [ ] Confirm browser CSV download and open the saved file. Automated CSV content checks passed. The latest browser retries timed out while the local dashboard health check returned HTTP 200. Publication is held until the saved file is verified.
+- [x] Open the browser-downloaded inspection.csv and verify its four headers, four prediction rows, verdicts and flagged-pixel counts against the official evaluation. The corrupt-upload UI and error-row serialization were verified separately.
 
 
 ## Licensing scope

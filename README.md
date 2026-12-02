@@ -83,7 +83,7 @@ Local artifacts are under `results/full_evaluation/` in `predictions.csv`, `summ
 
 ## Data and attribution
 
-The baseline is adapted from Iván Júdez's [Bottle Defect Detection](https://github.com/Mrchuki/bottle-defect-detection). The upstream code is MIT-licensed. Its notice is preserved in [THIRD_PARTY_LICENSE.txt](THIRD_PARTY_LICENSE.txt).
+The baseline is adapted from Iván Júdez's [Bottle Defect Detection](https://github.com/Mrchuki/bottle-defect-detection). Original project code by Hira Ambreen is available under the [MIT License](LICENSE). The upstream MIT copyright and permission notice remains in [THIRD_PARTY_LICENSE.txt](THIRD_PARTY_LICENSE.txt).
 
 Bottle images come from [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) by Paul Bergmann, Michael Fauser, David Sattlegger and Carsten Steger. The dataset is CC BY-NC-SA 4.0. Commercial use is prohibited. The dataset archive, extracted datasets, reference checkout, model, generated images and evaluation artifacts are excluded from the publication tree. See [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) for release preparation.
 

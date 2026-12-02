@@ -14,7 +14,7 @@
 - [x] Review the tracked files and current documentation diff. A common credential-pattern scan found no matches in HEAD or tracked working files.
 - [x] Verify local Git history and ignore rules exclude the dataset archive, extracted datasets, generated images, screenshots, reports, models, virtual environments, secrets and the upstream checkout.
 - [x] Document the official 83-image baseline, mask metrics and evaluation limitations.
-- [ ] Confirm MIT selection and the copyright holder for original project code before adding a project LICENSE.
+- [x] Add the MIT code license for Hira Ambreen (2026) and preserve the upstream notice.
 - [x] Review and commit the current documentation locally. The browser download check is tracked separately.
 - [ ] Confirm the destination repository under the existing account, visibility and first push before any remote action.
 - [ ] Confirm CSV download completion in the target browser and open the downloaded file. Automated CSV content checks passed, but the browser session did not return a saved file.
